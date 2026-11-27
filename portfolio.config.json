@@ -1,0 +1,132 @@
+{
+  "identity": {
+    "name": "Prince Kumar",
+    "barTitle": "PRINCE KUMAR",
+    "terminalUser": "prince",
+    "domain": "Prince Kumar",
+    "tagline": "full-stack apps, AI tutors and open source.",
+    "github": "princecherry9905",
+    "storagePrefix": "portfolio"
+  },
+  "about": {
+    "bio": "I’m Prince, a computer science student. I build web apps with React and Express and explore how Python services can help people learn.",
+    "extra": "I led the four-person xSTUDENT team. I also contribute to open source and welcome internship and collaboration opportunities."
+  },
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/princecherry9905"
+    },
+    {
+      "label": "HackerRank",
+      "url": "https://www.hackerrank.com/profile/princecherry964"
+    }
+  ],
+  "work": [
+    {
+      "when": "Merged",
+      "title": "Scaffold a compiler config",
+      "org": "BrighterScript",
+      "desc": "Added an init command that creates a bsconfig.json file.",
+      "url": "https://github.com/rokucommunity/brighterscript/pull/1892"
+    },
+    {
+      "when": "Merged",
+      "title": "Match the interface language",
+      "org": "Tabularis",
+      "desc": "Updated the Explain feature to respect the selected UI language.",
+      "url": "https://github.com/TabularisDB/tabularis/pull/1026"
+    },
+    {
+      "when": "Merged",
+      "title": "Cover semantic versions",
+      "org": "Hiero SDK",
+      "desc": "Added unit tests for the JavaScript SDK’s SemanticVersion type.",
+      "url": "https://github.com/hiero-ledger/hiero-sdk-js/pull/4469"
+    }
+  ],
+  "projects": [
+    {
+      "name": "xSTUDENT",
+      "githubRepo": "princecherry9905/xSTUDENT",
+      "url": "https://github.com/princecherry9905/xSTUDENT",
+      "tag": "Student management · Team lead",
+      "desc": "A student records dashboard for administrators and students.",
+      "long": "I led a team of four, planned the architecture, reviewed pull requests and handled deployment. Administrators can update records while students browse and filter them by course.",
+      "stack": [
+        "JavaScript",
+        "React",
+        "Vite",
+        "Express",
+        "MongoDB"
+      ],
+      "shots": []
+    },
+    {
+      "name": "ProfessorAI",
+      "githubRepo": "princecherry9905/professor-ai",
+      "url": "https://github.com/princecherry9905/professor-ai",
+      "tag": "Education · Personal project",
+      "desc": "A tutor that can explain a concept, give a one-word answer or quiz you on it.",
+      "long": "Students choose a subject and one of seven response modes. In quiz mode, the tutor grades one answer at a time and keeps score. The FastAPI backend handles Gemini requests and validates structured responses.",
+      "stack": [
+        "Python",
+        "FastAPI",
+        "Gemini API",
+        "Pydantic"
+      ],
+      "shots": []
+    },
+    {
+      "name": "EcoLoop",
+      "githubRepo": "princecherry9905/-2-assigment-",
+      "url": "https://github.com/princecherry9905/-2-assigment-",
+      "tag": "Recycling · Course project",
+      "desc": "An e-waste pickup tracker for residents, collection agents and recyclers.",
+      "long": "Residents request a pickup and follow it through eight stages. Agents and recyclers update its status, and residents can track the points they earn for recycling.",
+      "stack": [
+        "JavaScript",
+        "Node.js",
+        "Express",
+        "EJS",
+        "MongoDB"
+      ],
+      "shots": []
+    },
+    {
+      "name": "Design Manual Q&A",
+      "githubRepo": "princecherry9905/gen-ai-midterm",
+      "url": "https://github.com/princecherry9905/gen-ai-midterm",
+      "tag": "Document search · AI",
+      "desc": "A question-answering tool for India’s official design registration manual.",
+      "long": "It retrieves passages from the manual, checks quotes against the source and attaches page references to supported answers.",
+      "stack": [
+        "Python",
+        "Streamlit",
+        "PyMuPDF"
+      ],
+      "shots": []
+    }
+  ],
+  "talks": [],
+  "wallRepos": [
+    [
+      "princecherry9905/xSTUDENT",
+      2
+    ],
+    [
+      "princecherry9905/professor-ai",
+      2
+    ]
+  ],
+  "siteStack": [
+    {
+      "name": "Vanilla JS",
+      "via": "zero-build frontend"
+    },
+    {
+      "name": "Canvas 2D",
+      "via": "intro + contribution ink"
+    }
+  ]
+}

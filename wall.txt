@@ -1,0 +1,222 @@
+import mongoose from 'mongoose';
+export const connectDB = async () => {
+  const uri = process.env.MONGODB_URI || process.env.MONGO_URI;
+  if (!uri) {
+    console.error('Error: MONGODB_URI / MONGO_URI is not defined in environment variables.');
+    process.exit(1);
+  }
+  // Connection event listeners
+  mongoose.connection.on('connected', () => {
+    console.log('MongoDB connection established successfully.');
+  });
+  mongoose.connection.on('error', (err) => {
+    console.error(`MongoDB connection error: ${err.message}`);
+  });
+  mongoose.connection.on('disconnected', () => {
+    console.warn('MongoDB connection disconnected.');
+  });
+  try {
+    const conn = await mongoose.connect(uri);
+    console.log(`MongoDB Connected: ${conn.connection.host}`);
+  } catch (error) {
+    console.error(`Database connection failed: ${error.message}`);
+    process.exit(1);
+  }
+};
+import User from "../models/User.js";
+import bcrypt from "bcryptjs";
+import jwt from "jsonwebtoken";
+const registerUser = async (req, res) => {
+  try {
+    const { name, email, password, role } = req.body;
+    if (!name || !email || !password) {
+      return res.status(400).json({
+        message: "All fields are required",
+      });
+    }
+    const existingUser = await User.findOne({ email });
+    if (existingUser) {
+      return res.status(400).json({
+        message: "User already exists",
+      });
+    }
+    const hashedPassword = await bcrypt.hash(password, 10);
+    const assignedRole = role === "admin" ? "admin" : "user";
+    const user = await User.create({
+      name,
+      email,
+      password: hashedPassword,
+      role: assignedRole,
+    });
+    res.status(201).json({
+      message: "User registered successfully",
+      user: {
+        id: user._id,
+        name: user.name,
+        email: user.email,
+        role: user.role,
+      },
+    });
+  } catch {
+    res.status(500).json({
+      message: "Server Error",
+    });
+  }
+};
+const loginUser = async (req, res) => {
+  try {
+    const { email, password } = req.body;
+    if (!email || !password) {
+      return res.status(400).json({
+        message: "All fields are required",
+      });
+    }
+    const user = await User.findOne({ email });
+    if (!user) {
+      return res.status(401).json({
+        message: "Invalid credentials",
+      });
+    }
+    const isPasswordValid = await bcrypt.compare(password, user.password);
+    if (!isPasswordValid) {
+      return res.status(401).json({
+        message: "Invalid credentials",
+      });
+    }
+    const token = jwt.sign(
+      { id: user._id, role: user.role },
+      process.env.JWT_SECRET,
+      { expiresIn: "1h" }
+    );
+    res.status(200).json({
+      message: "User logged in successfully",
+      token,
+      user: {
+"""Turns every exception into a friendly {"error": {code, message}} response.
+Details are logged on the server; the browser never sees stack traces or secrets.
+"""
+import logging
+from typing import Optional
+from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
+from starlette.exceptions import HTTPException as StarletteHTTPException
+from app.providers.base import (
+    ApiKeyMissingError,
+    AuthError,
+    ProviderError,
+    ProviderTimeout,
+    ProviderUnavailable,
+    RateLimitError,
+)
+from app.services.response_formatter import InvalidAIResponse
+logger = logging.getLogger(__name__)
+# exception type -> (HTTP status, error code, user-facing message)
+_ERROR_TABLE: list[tuple[type[Exception], int, str, str]] = [
+    (ApiKeyMissingError, 503, "API_KEY_MISSING",
+     "Gemini API key is not set. Add GEMINI_API_KEY to your .env file and restart the server."),
+    (AuthError, 503, "API_KEY_INVALID",
+     "The Gemini API key was rejected. Please check GEMINI_API_KEY in your .env file."),
+    (RateLimitError, 429, "RATE_LIMITED",
+     "Professor is busy right now. Please try again in a moment."),
+    (ProviderTimeout, 504, "TIMEOUT",
+     "Professor took too long to answer. Please try again."),
+    (ProviderUnavailable, 502, "PROVIDER_UNAVAILABLE",
+     "Professor is temporarily unavailable. Please try again."),
+    (InvalidAIResponse, 502, "INVALID_AI_RESPONSE",
+     "Professor's answer came out garbled. Please try again."),
+]
+def error_body(code: str, message: str, details: Optional[list] = None) -> dict:
+    error: dict = {"code": code, "message": message}
+    if details:
+        error["details"] = details
+    return {"error": error}
+def register_error_handlers(app: FastAPI) -> None:
+    @app.exception_handler(RequestValidationError)
+    async def validation_handler(_: Request, exc: RequestValidationError) -> JSONResponse:
+        details = [
+            {"field": ".".join(str(p) for p in e["loc"][1:]), "message": e["msg"]}
+            for e in exc.errors()
+        ]
+        first = details[0]["message"] if details else "Invalid request"
+        first = first.removeprefix("Value error, ")
+        return JSONResponse(status_code=422, content=error_body("VALIDATION_ERROR", first, details))
+    @app.exception_handler(StarletteHTTPException)
+    async def http_handler(_: Request, exc: StarletteHTTPException) -> JSONResponse:
+        code = "NOT_FOUND" if exc.status_code == 404 else "HTTP_ERROR"
+        return JSONResponse(status_code=exc.status_code, content=error_body(code, str(exc.detail)))
+    @app.exception_handler(ProviderError)
+    @app.exception_handler(InvalidAIResponse)
+    async def known_error_handler(_: Request, exc: Exception) -> JSONResponse:
+        for exc_type, status, code, message in _ERROR_TABLE:
+            if isinstance(exc, exc_type):
+                logger.warning("%s: %s", code, exc)
+                return JSONResponse(status_code=status, content=error_body(code, message))
+        return await unexpected_handler(_, exc)
+    @app.exception_handler(Exception)
+    async def unexpected_handler(_: Request, exc: Exception) -> JSONResponse:
+        logger.exception("Unexpected server error")
+        return JSONResponse(
+            status_code=500,
+            content=error_body("INTERNAL_ERROR", "Something went wrong on our side. Please try again."),
+"""JSON API endpoints. HTTP in/out only — the logic lives in TutorService."""
+from fastapi import APIRouter, Depends
+from app.config.settings import Settings, get_settings
+from app.models.schemas import (
+    ChatRequest,
+    ChatResponse,
+    ConfigResponse,
+    HealthResponse,
+    OptionItem,
+    QuizEvaluateRequest,
+    QuizEvaluation,
+    QuizQuestionRequest,
+    QuizQuestionResponse,
+)
+from app.api.dependencies import get_provider, get_tutor_service
+from app.prompts.subjects import DEFAULT_SUBJECT, SUBJECTS
+from app.providers.base import LLMProvider
+from app.services.modes import UI_MODES
+from app.services.tutor_service import TutorService
+router = APIRouter(prefix="/api", tags=["api"])
+@router.get("/health", response_model=HealthResponse)
+def health(
+    provider: LLMProvider = Depends(get_provider), settings: Settings = Depends(get_settings)
+) -> HealthResponse:
+    if not provider.is_configured:
+        status = "not_configured"
+    elif provider.auth_failed:
+        status = "error"
+    else:
+        status = "connected"
+    return HealthResponse(status="ok", gemini=status, model=settings.gemini_model)
+@router.get("/config", response_model=ConfigResponse)
+def config(settings: Settings = Depends(get_settings)) -> ConfigResponse:
+    return ConfigResponse(
+        app_name="ProfessorAI",
+        tagline="Your Personal AI College Professor",
+        subjects=[OptionItem(id=s.id, name=s.name) for s in SUBJECTS.values()],
+        modes=[OptionItem(id=mode_id, name=label) for mode_id, label in UI_MODES],
+        default_subject=DEFAULT_SUBJECT,
+        default_mode="normal",
+        limits={
+            "max_question_chars": settings.max_question_chars,
+            "max_history_turns": settings.max_history_turns,
+            "max_history_text_chars": settings.max_history_text_chars,
+        },
+        provider=settings.ai_provider,
+        model=settings.gemini_model,
+    )
+@router.post("/chat", response_model=ChatResponse)
+async def chat(request: ChatRequest, tutor: TutorService = Depends(get_tutor_service)) -> ChatResponse:
+    return await tutor.chat(request)
+@router.post("/quiz/question", response_model=QuizQuestionResponse)
+async def quiz_question(
+    request: QuizQuestionRequest, tutor: TutorService = Depends(get_tutor_service)
+) -> QuizQuestionResponse:
+    return await tutor.quiz_question(request)
+@router.post("/quiz/evaluate", response_model=QuizEvaluation)
+async def quiz_evaluate(
+    request: QuizEvaluateRequest, tutor: TutorService = Depends(get_tutor_service)
+) -> QuizEvaluation:
+    return await tutor.quiz_evaluate(request)

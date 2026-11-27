@@ -1,0 +1,90 @@
+{
+ "from": "2026-01-01",
+ "to": "2026-11-27",
+ "fetchedAt": "2026-11-27T19:56:33.734Z",
+ "scope": "GitHub-attributed public commit contributions per repository and month",
+ "months": [
+  {
+   "month": "2026-01",
+   "top": []
+  },
+  {
+   "month": "2026-02",
+   "top": []
+  },
+  {
+   "month": "2026-03",
+   "top": []
+  },
+  {
+   "month": "2026-04",
+   "top": []
+  },
+  {
+   "month": "2026-05",
+   "top": []
+  },
+  {
+   "month": "2026-06",
+   "top": [
+    {
+     "repo": "ds",
+     "owner": "princecherry9905",
+     "commits": 6
+    }
+   ]
+  },
+  {
+   "month": "2026-07",
+   "top": []
+  },
+  {
+   "month": "2026-08",
+   "top": []
+  },
+  {
+   "month": "2026-09",
+   "top": []
+  },
+  {
+   "month": "2026-10",
+   "top": [
+    {
+     "repo": "xSTUDENT",
+     "owner": "princecherry9905",
+     "commits": 17
+    },
+    {
+     "repo": "princecherry9905",
+     "owner": "princecherry9905",
+     "commits": 5
+    },
+    {
+     "repo": "tabularis",
+     "owner": "TabularisDB",
+     "commits": 2
+    },
+    {
+     "repo": "tbpro-add-on",
+     "owner": "thunderbird",
+     "commits": 1
+    },
+    {
+     "repo": "openslop",
+     "owner": "openslop",
+     "commits": 1
+    }
+   ]
+  },
+  {
+   "month": "2026-11",
+   "top": [
+    {
+     "repo": "EvoScientist",
+     "owner": "EvoScientist",
+     "commits": 1
+    }
+   ]
+  }
+ ]
+}
