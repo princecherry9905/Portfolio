@@ -1,11 +1,19 @@
-# Prince Kumar’s portfolio
+# Prince Kumar · Full Stack Developer
 
-From this folder run `python3 serve.py`, then visit http://localhost:8767/. The home page opens the animated code wall with source excerpts from Prince’s projects and a portrait generated from his photo. Select **enter ↩** to open the terminal. The terminal lets visitors explore projects, open-source contributions, skills and themes.
+Run `python3 serve.py` in the repository root and visit http://localhost:8767/. Deploy the directory at the root of a static host. No frontend build or browser API token is required.
 
-The site has no runtime API keys or build dependencies. Serve the folder at the root of a static host.
+The home page includes searchable public repositories, developer analytics, contributions to other owners’ projects, skill evidence and professional links. The original template’s code wall is at `/code-wall.html` and its terminal is at `/site/`.
 
-## Editing
+## GitHub data
 
-The intro and terminal use the identity and project details in `portfolio.config.json`. Run `node scripts/build-data.mjs` to update its pages. To refresh GitHub statistics and source excerpts, sign in with GitHub CLI and run `node scripts/build-data.mjs --fetch-github`. The repository snapshot is bundled for offline viewing.
+The browser requests every page of GitHub’s public repository list and fetches a repository’s full language breakdown when its detail view opens. If GitHub is unavailable or rate limited, the page uses the dated snapshot in `data/github.json`.
 
-The original template license is included in LICENSE.
+The **Refresh public GitHub portfolio data** workflow runs daily and supports manual runs. It uses the repository token to fetch public REST data and the GitHub GraphQL contribution calendar. It replaces the snapshot only after the whole fetch succeeds. For a local refresh, authenticate the GitHub CLI and run `python3 scripts/sync-github.py`.
+
+Language shares use code bytes from original public repositories. PR and issue history uses public items authored by Prince in repositories owned by other accounts. Merges use GitHub’s merge timestamp. Completed issues are those marked completed by GitHub, which does not establish who closed them. Recent activity comes from GitHub’s public events feed.
+
+## Skill levels
+
+Edit `data/skills.json`. Each skill has an evidence URL. Set its `level` to `Beginner`, `Intermediate`, `Advanced` or `Expert` to display a labeled four-step indicator. Leave it `null` to show evidence alone.
+
+Edit curated project descriptions in `portfolio.config.json`. To refresh the legacy terminal content and its code wall, use `node scripts/build-data.mjs --fetch-github`. The original template license is included in LICENSE.

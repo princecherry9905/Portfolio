@@ -54,7 +54,7 @@ function syncIdentity() {
   write("favicon.svg", fav);
 
   // index.html
-  let idx = read("index.html");
+  let idx = read("code-wall.html");
   idx = idx
     .replace(/<title>[^<]*<\/title>/, `<title>${domain}</title>`)
     .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${domain} — a quiet wall of code. ${tagline}">`)
@@ -62,7 +62,7 @@ function syncIdentity() {
     .replace(/<a href="https:\/\/github\.com\/[^"]*" rel="me">github<\/a>/, `<a href="${ghUrl}" rel="me">github</a>`)
     .replace(/<h1 class="sr-only">[^<]*<\/h1>/, `<h1 class="sr-only">${domain} — ${tagline}</h1>`)
     .replace(/<p class="note" aria-hidden="true">\/\/ [^<]*<\/p>/, `<p class="note" aria-hidden="true">// ${tagline}</p>`);
-  write("index.html", idx);
+  write("code-wall.html", idx);
 
   // site/index.html
   let sIdx = read("site/index.html");

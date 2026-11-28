@@ -1,0 +1,112 @@
+{
+  "Frontend Development": [
+    {
+      "name": "HTML5",
+      "evidence": "https://github.com/princecherry9905#tech-stack",
+      "level": null
+    },
+    {
+      "name": "CSS3",
+      "evidence": "https://github.com/princecherry9905#tech-stack",
+      "level": null
+    },
+    {
+      "name": "JavaScript",
+      "evidence": "https://github.com/princecherry9905/xSTUDENT#readme",
+      "level": null
+    },
+    {
+      "name": "React.js",
+      "evidence": "https://github.com/princecherry9905/xSTUDENT#readme",
+      "level": null
+    },
+    {
+      "name": "Vite",
+      "evidence": "https://github.com/princecherry9905/xSTUDENT#readme",
+      "level": null
+    },
+    {
+      "name": "Bootstrap",
+      "evidence": "https://github.com/princecherry9905/xSTUDENT#readme",
+      "level": null
+    },
+    {
+      "name": "TypeScript",
+      "evidence": "https://github.com/rokucommunity/brighterscript/pull/1892/files",
+      "level": null
+    }
+  ],
+  "Backend Development": [
+    {
+      "name": "Node.js",
+      "evidence": "https://github.com/princecherry9905/xSTUDENT#readme",
+      "level": null
+    },
+    {
+      "name": "Express.js",
+      "evidence": "https://github.com/princecherry9905/xSTUDENT#readme",
+      "level": null
+    },
+    {
+      "name": "REST APIs",
+      "evidence": "https://github.com/princecherry9905/xSTUDENT#readme",
+      "level": null
+    },
+    {
+      "name": "FastAPI",
+      "evidence": "https://github.com/princecherry9905/professor-ai#readme",
+      "level": null
+    }
+  ],
+  "Database": [
+    {
+      "name": "MongoDB",
+      "evidence": "https://github.com/princecherry9905/xSTUDENT#readme",
+      "level": null
+    },
+    {
+      "name": "Mongoose",
+      "evidence": "https://github.com/princecherry9905/xSTUDENT#readme",
+      "level": null
+    }
+  ],
+  "Programming Languages": [
+    {
+      "name": "JavaScript",
+      "evidence": "https://github.com/princecherry9905/xSTUDENT#readme",
+      "level": null
+    },
+    {
+      "name": "Python",
+      "evidence": "https://github.com/princecherry9905/professor-ai#readme",
+      "level": null
+    },
+    {
+      "name": "C++",
+      "evidence": "https://github.com/princecherry9905#tech-stack",
+      "level": null
+    },
+    {
+      "name": "TypeScript",
+      "evidence": "https://github.com/rokucommunity/brighterscript/pull/1892/files",
+      "level": null
+    }
+  ],
+  "Developer Tools": [
+    {
+      "name": "Git",
+      "evidence": "https://github.com/princecherry9905#tech-stack",
+      "level": null
+    },
+    {
+      "name": "GitHub",
+      "evidence": "https://github.com/princecherry9905#tech-stack",
+      "level": null
+    },
+    {
+      "name": "pytest",
+      "evidence": "https://github.com/princecherry9905/professor-ai#readme",
+      "level": null
+    }
+  ]
+}
